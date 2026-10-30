@@ -1,38 +1,45 @@
-name: 🐞 Bug report
-description: Create a report to help us reproduce and fix the bug
+name: Bug report
+description: Report a problem with setup, training, inference, or evaluation.
 title: "[Bug] "
-labels: ['Bug']
-
+labels: [Bug]
 body:
-- type: checkboxes
-  attributes:
-    label: Checklist
-    options:
-    - label: 1. I have searched related issues but cannot get the expected help.
-    - label: 2. The bug has not been fixed in the latest version.
-    - label: 3. Please note that if the bug-related issue you submitted lacks corresponding environment info and a minimal reproducible demo, it will be challenging for us to reproduce and resolve the issue, reducing the likelihood of receiving feedback.
-    - label: 4. If the issue you raised is not a bug but a question, please raise a discussion at https://github.com/ernie-research/DCore/discussions Otherwise, it will be closed.
-    - label: 5. Please use English, otherwise it will be closed.
-- type: textarea
-  attributes:
-    label: Describe the bug
-    description: A clear and concise description of what the bug is.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Reproduction
-    description: |
-      What command or script did you run? Which **model** are you using?
-    placeholder: |
-      A placeholder for the command.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Environment
-    description: |
-      Please provide necessary environment information here. Otherwise the issue will be closed.
-    placeholder: Environment here.
-  validations:
-    required: true
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting the problem. Please search existing issues first.
+        English is preferred so more people can participate; concise reports in Chinese are welcome too.
+        Include the smallest example that reproduces the problem, and remove tokens or private data from logs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the expected behavior and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction command and configuration
+      description: Include the exact command, target and drafter IDs, budget, target/draft temperatures, and dataset if relevant.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the repository/submodule commits, GPU model/count/VRAM, driver, CUDA, Python, PyTorch, and FlashInfer versions. Mark unavailable details as unknown.
+      placeholder: |
+        DCore commit:
+        SGLang submodule commit:
+        GPU model / count / VRAM:
+        OS / driver / CUDA:
+        Python / PyTorch / FlashInfer:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error and relevant logs
+      description: Paste the relevant traceback or serving-log excerpt and describe anything you have already tried.
+      render: text

@@ -1,0 +1,50 @@
+name: Reproduction or hardware report
+description: Share a successful run, a performance difference, or a new GPU configuration.
+title: "[Reproduction] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Successful runs and unexpected results both help improve the project.
+        English is preferred; concise reports in Chinese are welcome too.
+        Report actual measurements and mark unavailable fields as unknown.
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Successful reproduction
+        - Hardware compatibility result
+        - Unexpected performance or behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Hardware and software
+      placeholder: |
+        DCore commit / SGLang submodule commit:
+        GPU model / count / VRAM:
+        OS / driver / CUDA:
+        Python / PyTorch / Transformers / FlashInfer:
+    validations:
+      required: true
+  - type: textarea
+    id: workload
+    attributes:
+      label: Models, configuration, and exact command
+      description: Include target/drafter IDs and revisions, budget, both temperatures, dataset/count, token cap, concurrency per replica, replica count, and warmup settings.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Measurements and comparison
+      description: Include TPS (state the metric), acceptance length, matched baseline if used, repeat values/aggregation, and peak VRAM if measured. Link the reference you are comparing against.
+    validations:
+      required: true
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Result artifacts and notes
+      description: Attach relevant manifest.json, results.jsonl, and log excerpts if available. Remove private paths, hostnames, tokens, and prompts before sharing.

@@ -1,0 +1,21 @@
+name: Usage question
+description: Ask about installation, checkpoints, training, or evaluation.
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the README, docs/faq.md, and existing issues first.
+        English is preferred; concise questions in Chinese are welcome too.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to do?
+      description: Explain your goal and where you are stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant setup and attempts
+      description: Include the command, target/drafter, hardware, and documentation you followed when relevant. Remove tokens or private data from logs.

@@ -1,23 +1,28 @@
-name: 🚀 Feature request
-description: Suggest an idea for this project
+name: Feature request
+description: Suggest an integration, benchmark, or usability improvement.
 title: "[Feature] "
-
 body:
-- type: checkboxes
-  attributes:
-    label: Checklist
-    options:
-    - label: 1. If the issue you raised is not a feature but a question, please raise a discussion at https://github.com/ernie-research/DCore/discussions Otherwise, it will be closed.
-    - label: 2. Please use English, otherwise it will be closed.
-- type: textarea
-  attributes:
-    label: Motivation
-    description: |
-      A clear and concise description of the motivation of the feature.
-  validations:
-    required: true
-- type: textarea
-  attributes:
-    label: Related resources
-    description: |
-      If there is an official code release or third-party implementations, please also provide the information here, which would be very helpful.
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what you want to do and how the proposed change would help.
+        English is preferred; concise reports in Chinese are welcome too.
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Use case
+      description: What are you trying to accomplish, and what is currently missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior, model, hardware, or benchmark you would like supported.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: References and possible contribution
+      description: Link relevant papers, official implementations, public checkpoints, or a draft implementation. Let us know if you would like to contribute.
